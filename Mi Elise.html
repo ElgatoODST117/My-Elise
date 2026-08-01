@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Elizabeth 🌻✨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+
+
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow-x:hidden;scroll-behavior:smooth}
+body{
+  font-family:'Cormorant Garamond',serif;
+  background-color:#03070d;
+  color:#e2f1f8;
+  user-select:none;
+}
+
+
+#particles-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.section {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+
+#hero {
+  background: radial-gradient(circle at center, #0b1a2e 0%, #03070d 85%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  overflow: hidden;
+  position: relative;
+}
+
+.tolkien-border-top {
+  position: absolute;
+  top: 20px;
+  font-family: 'Cinzel Decorative', serif;
+  color: rgba(212, 175, 55, 0.5);
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  z-index: 5;
+}
+
+.title-intro {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 2.2rem;
+  letter-spacing: 4px;
+  color: #e2f1f8;
+  text-shadow: 0 0 15px rgba(253, 224, 71, 0.6), 0 0 30px rgba(212, 175, 55, 0.4);
+  margin-top: 1.5rem;
+  margin-bottom: 0.3rem;
+  z-index: 5;
+}
+
+.elvish-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: #d4af37;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+  z-index: 5;
+}
+
+.controls {
+  z-index: 10;
+  margin: 5px 0 15px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-grow {
+  background: linear-gradient(135deg, #1b4d3e 0%, #0f382c 50%, #06241b 100%);
+  border: 2px solid #50e3c2;
+  color: #e0fbf4;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 2px;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(80, 227, 194, 0.4), inset 0 0 15px rgba(80, 227, 194, 0.2);
+  transition: all 0.4s ease;
+  outline: none;
+}
+
+.btn-grow:hover {
+  transform: scale(1.06);
+  border-color: #ffd700;
+  color: #fff;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+}
+
+.btn-grow.disabled {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.5);
+  transition: all 0.8s ease;
+}
+
+.click-counter {
+  font-size: 0.9rem;
+  color: #a3e0d8;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px rgba(80, 227, 194, 0.5);
+}
+
+.love-message-small {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.8rem;
+  color: #fef08a;
+  text-shadow: 0 0 15px rgba(253, 224, 71, 0.9), 0 0 30px rgba(212, 175, 55, 0.6);
+  opacity: 0;
+  transition: all 1.2s ease;
+  margin-top: 5px;
+  z-index: 10;
+}
+
+.love-message-small.show {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+/* Escenario del Ramo de Flores */
+.flower-stage {
+  width: min(90vw, 420px);
+  height: 380px;
+  position: relative;
+  margin: 0 auto;
+}
+
+.ground-shadow {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(30, 58, 95, 0.8) 0%, rgba(3, 7, 13, 0) 70%);
+}
+
+.stem {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  width: 5px;
+  height: var(--h);
+  border-radius: 6px;
+  background: linear-gradient(90deg, #1b4332, #40916c, #0f382c);
+  transform-origin: bottom;
+  transform: translateX(-50%) rotate(var(--r)) scaleY(0);
+  transition: transform 1.2s cubic-bezier(.2,.8,.25,1);
+}
+
+.leaf {
+  position: absolute;
+  width: var(--w, 55px);
+  height: var(--h, 22px);
+  background: linear-gradient(135deg, #52b788, #1b4332);
+  border-radius: 100% 0 100% 0;
+  transform-origin: 0 50%;
+  opacity: 0;
+  transform: rotate(var(--r)) scale(0);
+  transition: all 0.8s cubic-bezier(.2,.9,.3,1);
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+
+.stage-group {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+
+.lily {
+  position: absolute;
+  left: var(--x);
+  bottom: var(--bottom);
+  width: var(--size);
+  height: var(--size);
+  transform: translateX(-50%) scale(0);
+  transition: transform 1.25s cubic-bezier(.17,.89,.32,1.25);
+  z-index: 12;
+}
+.lily .p {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 42%;
+  height: 72%;
+  border-radius: 60% 60% 45% 45%;
+  transform-origin: 50% 88%;
+  transform: translate(-50%,-88%) rotate(var(--a));
+  background: linear-gradient(160deg, #f0f9ff 0%, #bae6fd 60%, #38bdf8 100%);
+  box-shadow: inset 0 0 8px #ffffff, 0 0 12px rgba(125, 211, 252, 0.6);
+}
+.lily .p:nth-child(1){--a:0deg}.lily .p:nth-child(2){--a:60deg}.lily .p:nth-child(3){--a:120deg}
+.lily .p:nth-child(4){--a:180deg}.lily .p:nth-child(5){--a:240deg}.lily .p:nth-child(6){--a:300deg}
+.lily .p::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 42%;
+  left: 50%;
+  top: 13%;
+  transform: translateX(-50%);
+  border-radius: 5px;
+  background: #fde047;
+  box-shadow: 0 0 6px #fde047;
+}
+.lily .center {
+  position: absolute;
+  width: 17%;
+  height: 17%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  background: #fde047;
+  box-shadow: 0 0 8px #fde047;
+  z-index: 5;
+}
+
+
+.sunflower {
+  position: absolute;
+  left: var(--x);
+  bottom: var(--bottom);
+  width: var(--size);
+  height: var(--size);
+  transform: translateX(-50%) scale(0);
+  transition: transform 1.25s cubic-bezier(.17,.89,.32,1.25);
+  z-index: 13;
+}
+.sunflower .sp {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 25%;
+  height: 48%;
+  border-radius: 55% 55% 42% 42%;
+  transform-origin: 50% 91%;
+  transform: translate(-50%,-91%) rotate(var(--a));
+  background: linear-gradient(160deg, #fef08a 0%, #fde047 50%, #eab308 100%);
+  box-shadow: 0 0 10px rgba(253, 224, 71, 0.8);
+}
+.sunflower .sp:nth-child(1){--a:0deg}.sunflower .sp:nth-child(2){--a:30deg}.sunflower .sp:nth-child(3){--a:60deg}
+.sunflower .sp:nth-child(4){--a:90deg}.sunflower .sp:nth-child(5){--a:120deg}.sunflower .sp:nth-child(6){--a:150deg}
+.sunflower .sp:nth-child(7){--a:180deg}.sunflower .sp:nth-child(8){--a:210deg}.sunflower .sp:nth-child(9){--a:240deg}
+.sunflower .sp:nth-child(10){--a:270deg}.sunflower .sp:nth-child(11){--a:300deg}.sunflower .sp:nth-child(12){--a:330deg}
+.sunflower .core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 35%;
+  height: 35%;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  z-index: 5;
+  background: radial-gradient(circle, #713f12 0%, #451a03 70%, #1c0a00 100%);
+  box-shadow: 0 0 10px rgba(0,0,0,0.8), inset 0 0 5px #fde047;
+}
+
+
+.scroll-indicator {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.5s ease;
+  margin-top: 10px;
+  cursor: pointer;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  color: #7dd3fc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  z-index: 10;
+}
+
+.scroll-indicator.show {
+  opacity: 1;
+  pointer-events: auto;
+  animation: bounce 2s infinite;
+}
+
+
+#letter-section {
+  background: radial-gradient(circle at center, #091526 0%, #020509 90%);
+}
+
+.section-subtitle {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.3rem;
+  color: #d4af37;
+  margin-bottom: 2.5rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+.stone-pedestal {
+  position: relative;
+  padding: 20px 40px;
+  background: radial-gradient(ellipse at center, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0) 70%);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Sobre Élfico */
+.envelope-wrapper {
+  position: relative;
+  width: 290px;
+  height: 185px;
+  background: #141f30;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 55, 0.25);
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  border: 1.5px solid rgba(212, 175, 55, 0.5);
+}
+
+.envelope-wrapper:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9), 0 0 35px rgba(125, 211, 252, 0.4);
+}
+
+.envelope-corner {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border: 1px solid #d4af37;
+  z-index: 4;
+}
+.tl { top: 4px; left: 4px; border-right: none; border-bottom: none; }
+.tr { top: 4px; right: 4px; border-left: none; border-bottom: none; }
+.bl { bottom: 4px; left: 4px; border-right: none; border-top: none; }
+.br { bottom: 4px; right: 4px; border-left: none; border-top: none; }
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 145px solid transparent;
+  border-right: 145px solid transparent;
+  border-top: 105px solid #1c2b42;
+  transform-origin: top;
+  transition: transform 0.6s ease 0.2s, z-index 0.2s ease 0.4s;
+  z-index: 3;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+.envelope-wrapper.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-pocket {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 145px solid #141f30;
+  border-right: 145px solid #141f30;
+  border-bottom: 102px solid #0d1624;
+  border-radius: 0 0 6px 6px;
+  z-index: 2;
+}
+
+.wax-seal {
+  position: absolute;
+  top: 75px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46px;
+  height: 46px;
+  background: radial-gradient(circle, #d4af37 0%, #8a6d1c 100%);
+  border-radius: 50%;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.8), inset 0 0 5px rgba(0,0,0,0.5);
+  transition: opacity 0.4s ease;
+  color: #03070d;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: 1px solid #fef08a;
+}
+
+.envelope-wrapper.open .wax-seal {
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+.letter-content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  width: 92%;
+  max-width: 560px;
+  max-height: 88vh;
+  background: linear-gradient(135deg, #0b182b 0%, #050d17 100%);
+  border: 1.5px solid #d4af37;
+  backdrop-filter: blur(15px);
+  border-radius: 12px;
+  padding: 2.2rem 1.8rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95), 0 0 40px rgba(212, 175, 55, 0.25);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+  text-align: left;
+}
+
+.letter-content.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.letter-header {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.3rem;
+  color: #d4af37;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  padding-bottom: 0.8rem;
+  margin-bottom: 1.2rem;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.letter-body {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #e2f1f8;
+  white-space: pre-line;
+  font-family: 'Cormorant Garamond', serif;
+  margin-bottom: 2rem;
+}
+
+.polaroid-container {
+  background: #ffffff;
+  padding: 12px 12px 22px 12px;
+  border-radius: 4px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+  transform: rotate(-2deg);
+  max-width: 280px;
+  margin: 1.5rem auto 1rem auto;
+  text-align: center;
+}
+
+.polaroid-img-wrapper {
+  width: 100%;
+  height: 220px;
+  background-color: #e2e8f0;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.polaroid-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.polaroid-caption {
+  margin-top: 10px;
+  font-family: 'Courier New', monospace;
+  color: #333333;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.close-btn {
+  display: block;
+  margin: 1.5rem auto 0 auto;
+  padding: 0.6rem 2rem;
+  background: transparent;
+  border: 1px solid #d4af37;
+  color: #d4af37;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+  background: #d4af37;
+  color: #03070d;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 99;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-8px); }
+  60% { transform: translateY(-4px); }
+}
+</style>
+</head>
+<body>
+
+    
+    <audio id="bgMusic" loop src="slow_sundays.mp3"></audio>
+
+    
+    <canvas id="particles-canvas"></canvas>
+
+   
+    <section class="section" id="hero">
+        <div class="tolkien-border-top">✧ Agosto 1 del 2026 ✧</div>
+
+        <h1 class="title-intro">Mi Elise</h1>
+        <div class="elvish-subtitle">Melinyel, tárianya</div>
+
+        <div class="controls">
+            <button class="btn-grow" id="growBtn">✨ Para usted ✨</button>
+            <div class="click-counter" id="clickCounter">0 / 3</div>
+        </div>
+
+        <div class="flower-stage">
+            <div class="ground-shadow"></div>
+
+            <!-- TALLOS Y HOJAS -->
+            <div class="stem" id="stem1" style="--h: 70%; --r: -22deg;"></div>
+            <div class="stem" id="stem2" style="--h: 82%; --r: -10deg;"></div>
+            <div class="stem" id="stem3" style="--h: 90%; --r: 0deg;"></div>
+            <div class="stem" id="stem4" style="--h: 80%; --r: 12deg;"></div>
+            <div class="stem" id="stem5" style="--h: 65%; --r: 25deg;"></div>
+
+            <!-- HOJAS -->
+            <div class="leaf" id="leaf1" style="left: 32%; bottom: 25%; --r: -40deg;"></div>
+            <div class="leaf" id="leaf2" style="left: 45%; bottom: 35%; --r: 140deg;"></div>
+            <div class="leaf" id="leaf3" style="left: 55%; bottom: 30%; --r: -20deg;"></div>
+            <div class="leaf" id="leaf4" style="left: 62%; bottom: 42%; --r: 150deg;"></div>
+
+            
+            <div class="stage-group" id="group1">
+                <div class="lily" id="lily1" style="--x: 28%; --bottom: 58%; --size: 85px;">
+                    <i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><b class="center"></b>
+                </div>
+                <div class="lily" id="lily2" style="--x: 72%; --bottom: 53%; --size: 80px;">
+                    <i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><b class="center"></b>
+                </div>
+            </div>
+
+            
+            <div class="stage-group" id="group2">
+                <div class="sunflower" id="sun1" style="--x: 36%; --bottom: 68%; --size: 110px;">
+                    <i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i>
+                    <i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><b class="core"></b>
+                </div>
+                <div class="sunflower" id="sun2" style="--x: 64%; --bottom: 66%; --size: 112px;">
+                    <i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i>
+                    <i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><b class="core"></b>
+                </div>
+            </div>
+
+            
+            <div class="stage-group" id="group3">
+                <div class="sunflower" id="sun3" style="--x: 50%; --bottom: 76%; --size: 140px; z-index: 20;">
+                    <i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i>
+                    <i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><b class="core"></b>
+                </div>
+            </div>
+        </div>
+
+        <div class="love-message-small" id="loveMessage">
+            te amo ♡
+        </div>
+
+        <div class="scroll-indicator" id="scrollIndicator" onclick="scrollToLetter()">
+            <span>DESLIZA HACIA ABAJO</span>
+            <span>↓</span>
+        </div>
+    </section>
+
+    
+    <section class="section" id="letter-section">
+        <h3 class="section-subtitle">Quisiera aprovechar este dia…</h3>
+
+        <div class="stone-pedestal">
+            <div class="envelope-wrapper" id="envelope" onclick="openLetter()">
+                <div class="envelope-corner tl"></div>
+                <div class="envelope-corner tr"></div>
+                <div class="envelope-corner bl"></div>
+                <div class="envelope-corner br"></div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-pocket"></div>
+                <div class="wax-seal">✵</div>
+            </div>
+        </div>
+    </section>
+
+    
+    <div class="overlay" id="overlay" onclick="closeLetter()"></div>
+    <div class="letter-content" id="letterContent">
+        <div class="letter-header">Para usted 🖤</div>
+        
+        <div class="letter-body" id="typewriterText"></div>
+
+       
+        <div class="polaroid-container">
+            <div class="polaroid-img-wrapper">
+                <img src="Te amo.png" alt="Nuestro Momento">
+            </div>
+            <div class="polaroid-caption">Vuelvo a decirtelo, Te amo. ♡</div>
+        </div>
+
+        <button class="close-btn" onclick="closeLetter()">volver a guardarlo ✨</button>
+    </div>
+
+    <script>
+       
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.speedY = (Math.random() - 0.5) * 0.3 - 0.15;
+                this.opacity = Math.random() * 0.7 + 0.3;
+                this.color = Math.random() > 0.45 ? '#fde047' : (Math.random() > 0.5 ? '#d4af37' : '#ffffff');
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        for (let i = 0; i < 70; i++) particles.push(new Particle());
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        
+        let growStage = 0;
+        const maxStage = 3;
+
+        const growBtn = document.getElementById('growBtn');
+        const clickCounter = document.getElementById('clickCounter');
+        const loveMessage = document.getElementById('loveMessage');
+        const scrollIndicator = document.getElementById('scrollIndicator');
+
+        growBtn.addEventListener('click', () => {
+            
+            const bgMusic = document.getElementById('bgMusic');
+            if (bgMusic && bgMusic.paused) {
+                bgMusic.play().catch(err => console.log("Audio play error:", err));
+            }
+
+            if (growStage < maxStage) {
+                growStage++;
+
+                if (growStage === 1) {
+                    // Crecen tallos base y primeras hojas + lirios secundarios al fondo
+                    document.getElementById('stem1').style.transform = 'translateX(-50%) rotate(-22deg) scaleY(1)';
+                    document.getElementById('stem5').style.transform = 'translateX(-50%) rotate(25deg) scaleY(1)';
+                    
+                    setTimeout(() => {
+                        document.getElementById('leaf1').style.opacity = '1';
+                        document.getElementById('leaf1').style.transform = 'rotate(-40deg) scale(1)';
+                        document.getElementById('group1').style.opacity = '1';
+                        document.getElementById('lily1').style.transform = 'translateX(-50%) scale(1)';
+                        document.getElementById('lily2').style.transform = 'translateX(-50%) scale(1)';
+                    }, 400);
+
+                    clickCounter.textContent = "Magia élfica: 1 / 3";
+                    growBtn.textContent = "✨ Hacer Crecer Más ✨";
+
+                } else if (growStage === 2) {
+                    
+                    document.getElementById('stem2').style.transform = 'translateX(-50%) rotate(-10deg) scaleY(1)';
+                    document.getElementById('stem4').style.transform = 'translateX(-50%) rotate(12deg) scaleY(1)';
+
+                    setTimeout(() => {
+                        document.getElementById('leaf2').style.opacity = '1';
+                        document.getElementById('leaf2').style.transform = 'rotate(140deg) scale(1)';
+                        document.getElementById('leaf4').style.opacity = '1';
+                        document.getElementById('leaf4').style.transform = 'rotate(150deg) scale(1)';
+                        
+                        document.getElementById('group2').style.opacity = '1';
+                        document.getElementById('sun1').style.transform = 'translateX(-50%) scale(1)';
+                        document.getElementById('sun2').style.transform = 'translateX(-50%) scale(1)';
+                    }, 400);
+
+                    clickCounter.textContent = "2 / 3";
+                    growBtn.textContent = "✨ Final ✨";
+
+                } else if (growStage === 3) {
+                    
+                    document.getElementById('stem3').style.transform = 'translateX(-50%) rotate(0deg) scaleY(1)';
+
+                    setTimeout(() => {
+                        document.getElementById('leaf3').style.opacity = '1';
+                        document.getElementById('leaf3').style.transform = 'rotate(-20deg) scale(1)';
+                        
+                        document.getElementById('group3').style.opacity = '1';
+                        document.getElementById('sun3').style.transform = 'translateX(-50%) scale(1)';
+                    }, 400);
+
+                    clickCounter.textContent = "";
+                    growBtn.classList.add('disabled');
+
+                    setTimeout(() => {
+                        loveMessage.classList.add('show');
+                        setTimeout(() => {
+                            scrollIndicator.classList.add('show');
+                        }, 800);
+                    }, 800);
+                }
+            }
+        });
+
+       
+        function scrollToLetter() {
+            document.getElementById('letter-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        const letterMessage = `Elizabeth,
+
+Primero que nada… sé que usted no es mi novia, pero de igual forma quería darle un detallito. Usted me hace feliz y simplemente me nace darle cositas. Me gustaría poder tener dinero para comprarle cosas o mandarle pequeños detalles, pero por lo pronto… le doy unas flores que hice. 
+
+Con los pequeños momentos que hemos tenido juntos estas últimas dos veces, me he sentido tan bien. Sigo sin creer todo lo que me ha pasado con usted… es un sentimiento curioso, pero lo siento muy bonito. He hecho cosas que anteriormente no hacía, y me pongo de una forma súper hiperactiva y llena de energía cuando usted se va; me dan ganas de hacer de todo, jeje.
+
+Pero, en fin, solo quería agradecerle. Hay algo inefable en lo que siento cuando estoy a su lado, algo que por más que intente explicar nunca termino de encontrar las palabras adecuadas para describirlo, escribo y escribo hojas enteras en mi libreta intentando explicar todo lo que siento pero no logro expresar lo que me hace sentir. Simplemente... me hace muy feliz usted.
+
+
+Ya no quiero reservarme tanto al decirle la verdad:
+
+Te amo.
+
+Te amo, y la verdad no creo dejar de hacerlo. No quiero disculparme por sentir lo que siento, porque es algo bonito que nació de todos esos pequeños momentos que hemos compartido.
+
+Feliz Día de la Novia a mi no novia, mi Elizabeth, mi Tári. 🌻🖤`;
+
+
+        let isTyped = false;
+
+        function openLetter() {
+            const envelope = document.getElementById('envelope');
+            const overlay = document.getElementById('overlay');
+            const letterContent = document.getElementById('letterContent');
+
+            envelope.classList.add('open');
+
+            setTimeout(() => {
+                overlay.classList.add('show');
+                letterContent.classList.add('show');
+                if (!isTyped) {
+                    typeWriter(letterMessage, 'typewriterText', 0, 25);
+                    isTyped = true;
+                }
+            }, 650);
+        }
+
+        function closeLetter() {
+            document.getElementById('overlay').classList.remove('show');
+            document.getElementById('letterContent').classList.remove('show');
+            setTimeout(() => {
+                document.getElementById('envelope').classList.remove('open');
+            }, 400);
+        }
+
+        function typeWriter(text, elementId, index, speed) {
+            if (index < text.length) {
+                document.getElementById(elementId).innerHTML += text.charAt(index);
+                setTimeout(() => typeWriter(text, elementId, index + 1, speed), speed);
+            }
+        }
+    </script>
+</body>
+</html>
